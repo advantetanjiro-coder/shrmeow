@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Quest: Calamba Integrated School — Web-Based CSS Adventure Learning Game</title>
+  <meta name="description" content="Web-Based Computer Systems Servicing (CSS) Adventure Learning Game using Quest-Based Challenges for ICT students and future ICT track takers of Calamba Integrated School." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Persistent Command HUD -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-brand">
+      <button class="brand-logo-btn" data-nav="hub" aria-label="Go to Adventure Hub">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2" />
+            <path d="M10 13h16M10 18h10M10 23h16" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="25" cy="18" r="2.5" fill="#10b981" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CSS QUEST</strong>
+          <small>Calamba Integrated School · ICT-CSS</small>
+        </span>
+      </button>
+    </div>
+
+    <nav class="hud-nav" aria-label="Primary Navigation">
+      <button class="nav-pill active" data-nav="hub">Adventure Hub</button>
+      <button class="nav-pill" data-nav="world">Campus RPG</button>
+      <button class="nav-pill" data-nav="quests">Quest Arena</button>
+      <button class="nav-pill" data-nav="labs">Mini-Actualization Labs</button>
+      <button class="nav-pill" data-nav="guide">Field Guide</button>
+      <button class="nav-pill" data-nav="assessment">Pre / Post Test</button>
+      <button class="nav-pill" data-nav="research">Research &amp; ISO 25010</button>
+    </nav>
+
+    <div class="hud-status">
+      <span class="engine-pill" id="hudEnginePill" title="C++20 Game Engine Server Status">
+        <span class="engine-dot"></span>
+        <span id="hudEngineText">Checking C++...</span>
+      </span>
+
+      <div class="hud-stat-chip" title="Player Level and XP">
+        <span class="stat-label">LVL <strong id="hudLevel">1</strong></span>
+        <div class="xp-bar-mini" aria-label="XP progress">
+          <div class="xp-bar-fill" id="hudXpFill"></div>
+        </div>
+        <span class="stat-val" id="hudXpText">0 XP</span>
+      </div>
+
+      <div class="hud-stat-chip tokens-chip" title="Hint Tokens earned from quests">
+        <span class="token-dot">◆</span>
+        <span id="hudHints">3</span> Hints
+      </div>
+
+      <button class="icon-btn" id="btnSoundToggle" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+        <span id="soundIcon">🔊</span>
+      </button>
+
+      <button class="icon-btn" id="btnThemeToggle" title="Switch Dark/Blueprint Theme" aria-label="Switch Theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+
+      <button class="profile-btn" id="btnOpenProfile" title="Student Profile &amp; Badges">
+        <span class="avatar-dot" id="hudAvatar">NV</span>
+        <span class="profile-name" id="hudPlayerName">ICT Explorer</span>
+      </button>
+    </div>
+
+    <button class="mobile-menu-btn" id="btnMobileMenu" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+    <button class="nav-pill active" data-nav="hub">Adventure Hub</button>
+    <button class="nav-pill" data-nav="world">Campus RPG</button>
+    <button class="nav-pill" data-nav="quests">Quest Arena</button>
+    <button class="nav-pill" data-nav="labs">Mini-Actualization Labs</button>
+    <button class="nav-pill" data-nav="guide">Field Guide</button>
+    <button class="nav-pill" data-nav="assessment">Pre / Post Test</button>
+    <button class="nav-pill" data-nav="research">Research &amp; ISO 25010</button>
+  </div>
+
+  <main class="app-main" id="appMain">
+    <!-- ==================== VIEW 1: ADVENTURE HUB ==================== -->
+    <section id="view-hub" class="app-view active">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="badge badge-cyan">Calamba Integrated School · TVL-ICT</span>
+            <span class="badge badge-emerald">COC 1–4 Quest Learning Game</span>
+          </div>
+          <h1>Level Up Your <span class="text-gradient">Computer Systems Servicing</span> Skills</h1>
+          <p class="hero-subtitle">
+            An interactive, quest-based adventure learning game designed to help ICT students master
+            <strong>hardware components, network configuration, computer servers, backup procedures, and hands-on diagnostics</strong>—and inspire future ICT track takers at Calamba Integrated School.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-nav="world">Play 2D Campus RPG</button>
+            <button class="btn btn-secondary btn-lg" data-nav="quests">Start Quest Arena</button>
+            <button class="btn btn-outline btn-lg" data-nav="assessment">Pre-Test Diagnostic</button>
+            <button class="btn btn-ghost" data-nav="labs">Lab Sandbox</button>
+          </div>
+          <div class="hero-metrics" id="hubLiveMetrics">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              <span class="terminal-title">cis-css-quest://mission-control</span>
+            </div>
+            <div class="terminal-body">
+              <div class="code-line"><span class="prompt">$</span> boot_mission --school="Calamba Integrated School"</div>
+              <div class="code-line out">✓ Loading COC 1: Install &amp; Configure Computer Systems</div>
+              <div class="code-line out">✓ Loading COC 2: Set-Up Computer Networks (T568B / IP)</div>
+              <div class="code-line out">✓ Loading COC 3: Set-Up Computer Servers &amp; Backups</div>
+              <div class="code-line out">✓ Loading COC 4: Maintain &amp; Repair Systems</div>
+              <div class="code-line accent">► Engine Stack: <span id="heroEngineLabel">C++20 Server + HTML5 Canvas + CSS3 + JS</span></div>
+              <div class="code-line accent">► Active Rank: <span id="heroTerminalRank">Apprentice Technician</span></div>
+              <div class="code-line accent">► Mastery Progress: <span id="heroTerminalProgress">0 / 12 Quests Cleared</span></div>
+              <div class="terminal-badges-preview" id="heroBadgePreview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Adventure Chapters World Map -->
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">COC 1–4 Adventure Campaign</span>
+          <h2>Explore the Four CSS Realms</h2>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnQuickSetup">Customize Student Profile</button>
+      </div>
+      <div class="world-grid" id="hubWorldMap">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Why ICT-CSS Persuasive Showcase + Study Features -->
+      <div class="split-feature-grid">
+        <article class="card persuasive-card">
+          <span class="badge badge-amber">For Future ICT Track Takers</span>
+          <h3>Why Choose the ICT – CSS Track at Calamba Integrated School?</h3>
+          <p>
+            Computer Systems Servicing (CSS) equips senior high school learners with industry-aligned technical skills for roles in IT support, network administration, hardware servicing, and systems maintenance.
+          </p>
+          <ul class="check-list">
+            <li><strong>Hands-On Readiness:</strong> Build confidence with motherboard assembly, RJ45 cabling, and IP troubleshooting before stepping into the physical lab.</li>
+            <li><strong>TESDA COC 1–4 Alignment:</strong> Structured around Install, Network, Server, and Maintenance competencies.</li>
+            <li><strong>Learn by Doing:</strong> Every chapter blends story missions, interactive mini-actualizations, instant feedback, and achievement rewards.</li>
+          </ul>
+          <div class="card-footer-actions">
+            <button class="btn btn-secondary btn-sm" data-nav="guide">Browse CSS Field Guide</button>
+            <button class="btn btn-ghost btn-sm" data-nav="research">View Research Framework</button>
+          </div>
+        </article>
+
+        <article class="card scope-card">
+          <span class="badge badge-cyan">Research Scope &amp; Limitations</span>
+          <h3>What This Platform Covers</h3>
+          <p>
+            Developed by <strong>Berlyn Mae Gonzales, Noel Venales, and Dexer Kheile Alcantara</strong> to address student learning difficulties in CSS and evaluate learning gains alongside ISO/IEC 25010 quality standards.
+          </p>
+          <div class="scope-columns">
+            <div class="scope-box included">
+              <h4>Included Scope</h4>
+              <ul>
+                <li>Basic CSS concepts, tools, &amp; equipment</li>
+                <li>Hardware, network &amp; server infrastructure</li>
+                <li>Common &amp; Core Competencies (COC 1–4)</li>
+                <li>Interactive mini-actualization simulations</li>
+                <li>Pre-Test, Post-Test &amp; ISO 25010 evaluation</li>
+              </ul>
+            </div>
+            <div class="scope-box limited">
+              <h4>Study Boundaries</h4>
+              <ul>
+                <li>Focuses on foundational CSS lessons (not the entire advanced curriculum)</li>
+                <li>Supplements—does <em>not replace</em>—physical hands-on computer servicing</li>
+                <li>Requires a web-capable device (browser) to access interactive modules</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: PLAYABLE 2D CAMPUS RPG ==================== -->
+    <section id="view-world" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">HTML5 Canvas 2D Adventure · Calamba Integrated School ICT Building</span>
+          <h2>Playable ICT Campus RPG — Rooms 201 to 204</h2>
+        </div>
+        <p class="section-desc">Explore all four CSS realms, collect 8 CSS Gear Cores, talk to mentors, and launch hands-on lab terminals directly on campus.</p>
+      </div>
+      <div id="campusWorldHost"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUEST ARENA ==================== -->
+    <section id="view-quests" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SOP 2.1 – 2.3 · Quest-Based Challenges &amp; Rewards</span>
+          <h2>Quest Arena — COC 1 to COC 4 Missions</h2>
+        </div>
+        <div class="header-controls">
+          <label class="toggle-chip" title="Allows instructors or research evaluators to test any quest immediately">
+            <input type="checkbox" id="toggleUnlockAll" />
+            <span>Instructor / Evaluator Unlock All</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="quest-layout">
+        <!-- Left Sidebar: Chapter & Quest Selector -->
+        <aside class="quest-sidebar" id="questSidebar">
+          <!-- Rendered by JS -->
+        </aside>
+
+        <!-- Right Stage: Active Quest Briefing / Challenge / Mini-Actualization -->
+        <div class="quest-stage" id="questStage">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MINI-ACTUALIZATION LABS ==================== -->
+    <section id="view-labs" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SOP 1.4 &amp; 2.2 · Hands-On Virtual Configuration</span>
+          <h2>Interactive Mini-Actualization Workbench</h2>
+        </div>
+        <p class="section-desc">Practice real CSS procedures freely in Sandbox Mode or earn XP by clearing each Lab Objective.</p>
+      </div>
+
+      <div class="lab-tabs" role="tablist">
+        <button class="lab-tab active" data-lab="hardware">1. Hardware &amp; ESD Assembly (COC 1)</button>
+        <button class="lab-tab" data-lab="network">2. RJ45 T568B &amp; IP Ping Lab (COC 2)</button>
+        <button class="lab-tab" data-lab="server">3. Server Roles &amp; 3-2-1 Backup (COC 3)</button>
+        <button class="lab-tab" data-lab="diagnostic">4. POST &amp; Multimeter Repair (COC 4)</button>
+      </div>
+
+      <div class="lab-container card" id="sandboxLabHost">
+        <!-- Rendered by labs.js -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FIELD GUIDE ==================== -->
+    <section id="view-guide" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SOP 1.1–1.3 &amp; 2.4 · Instructional Materials</span>
+          <h2>CSS Field Guide &amp; Infrastructure Atlas</h2>
+        </div>
+        <div class="search-box">
+          <input type="search" id="guideSearchInput" placeholder="Search hardware, tools, T568B, backup, COC..." aria-label="Search Field Guide" />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="guideCategoryFilters">
+        <button class="filter-pill active" data-cat="all">All Topics</button>
+        <button class="filter-pill" data-cat="competencies">3 CSS Competency Scopes</button>
+        <button class="filter-pill" data-cat="hardware">Hardware Components</button>
+        <button class="filter-pill" data-cat="tools">Tools &amp; Equipment</button>
+        <button class="filter-pill" data-cat="network">Network &amp; Cabling</button>
+        <button class="filter-pill" data-cat="server">Servers &amp; Backup</button>
+      </div>
+
+      <!-- Competency Architecture Banner (explicitly clarifies SOP 1.3 + COC 1-4) -->
+      <div class="competency-banner card" id="competencyArchitectureCard">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="guide-grid" id="guideCardsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: PRE / POST ASSESSMENT & PROGRESS ==================== -->
+    <section id="view-assessment" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SOP 2.5, 4, 5 &amp; Hypothesis H₀ / H₁</span>
+          <h2>Competency Pre-Test, Post-Test &amp; Learning Gain Analytics</h2>
+        </div>
+        <div class="header-controls">
+          <a class="btn btn-secondary btn-sm" id="btnExportCsvLink" href="/api/export/csv" download="cis-css-research-records.csv">Export Research CSV</a>
+          <button class="btn btn-outline btn-sm" id="btnPrintReport">Print Study Report</button>
+          <button class="btn btn-ghost btn-sm" id="btnOpenCertificate">View Certificate</button>
+        </div>
+      </div>
+
+      <div class="assessment-summary-grid" id="assessmentSummaryGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="assessment-workspace">
+        <div class="card assessment-runner" id="assessmentRunnerCard">
+          <!-- Pre-test / Post-test runner rendered by JS -->
+        </div>
+
+        <div class="card assessment-analytics" id="assessmentAnalyticsCard">
+          <h3>Before vs. After Competency Comparison</h3>
+          <div class="analytics-mode-bar">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggleDemoCohort" />
+              <span>Preview Illustrative Pilot Cohort Simulation</span>
+            </label>
+          </div>
+          <p class="muted-note" id="analyticsCaption">
+            Shows your live Pre-Test and Post-Test scores across all 4 Statement of the Problem competency domains.
+          </p>
+          <div id="prePostChartHost" class="chart-host"></div>
+          <div id="hypothesisReadout" class="hypothesis-box"></div>
+          <div id="cppTTestPanel" style="margin-top:0.85rem;"></div>
+        </div>
+      </div>
+
+      <div class="card" id="leaderboardCard" style="margin-top:1.25rem;">
+        <!-- Populated by C++20 /api/leaderboard -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: RESEARCH & ISO/IEC 25010 ==================== -->
+    <section id="view-research" class="app-view" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Capstone / Thesis Documentation &amp; Software Quality Standard</span>
+          <h2>Research Framework &amp; ISO/IEC 25010 Evaluation Studio</h2>
+        </div>
+      </div>
+
+      <!-- Title & Authors Block -->
+      <div class="card research-hero-card">
+        <span class="badge badge-cyan">Calamba Integrated School · ICT Research Study</span>
+        <h3>"Development of a Web-Based Computer Systems Servicing (CSS) Adventure Learning Game Using Quest-Based Challenges to Enhance Students' Technical Knowledge and Skills"</h3>
+        <div class="researchers-row">
+          <div class="researcher-pill"><span class="r-avatar">BG</span> Berlyn Mae Gonzales</div>
+          <div class="researcher-pill"><span class="r-avatar">NV</span> Noel Venales</div>
+          <div class="researcher-pill"><span class="r-avatar">DA</span> Dexer Kheile Alcantara</div>
+        </div>
+      </div>
+
+      <!-- Sub-navigation inside Research View -->
+      <div class="research-subtabs">
+        <button class="subtab active" data-rtab="sop">Statement of the Problem &amp; Hypothesis</button>
+        <button class="subtab" data-rtab="diagrams">Figure 1 (Paradigm) &amp; Figure 2 (IPO Model)</button>
+        <button class="subtab" data-rtab="iso">ISO/IEC 25010 Evaluation Tool (7 Criteria)</button>
+      </div>
+
+      <div id="researchTabHost">
+        <!-- Rendered by JS & charts.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>CSS Quest</strong> — Web-Based Computer Systems Servicing Adventure Learning Game · Calamba Integrated School
+      </div>
+      <div class="footer-meta">
+        Researchers: Berlyn Mae Gonzales · Noel Venales · Dexer Kheile Alcantara
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Student Profile & Badges Modal -->
+  <div class="modal-backdrop" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="profileModalTitle">Student Explorer Profile &amp; Badges</h3>
+        <button class="modal-close" data-close-modal="profileModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="profileModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Certificate Modal -->
+  <div class="modal-backdrop" id="certificateModal" hidden role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header no-print">
+        <h3 id="certTitle">CSS Adventure Certificate of Completion</h3>
+        <button class="modal-close" data-close-modal="certificateModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="certificateModalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/labs.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
